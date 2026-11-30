@@ -1,4 +1,4 @@
--- Color x Área -- generado por Relaciones > Exportar el 2026-11-28 17:10
+-- Color x Área -- generado por Relaciones > Exportar el 2026-11-30 17:33
 INSERT INTO COLOR_AREAS (color, area) VALUES ('Aguapanelo', 'peletizado');
 INSERT INTO COLOR_AREAS (color, area) VALUES ('Amarillo', 'sellado');
 INSERT INTO COLOR_AREAS (color, area) VALUES ('Amarillo', 'rollo');

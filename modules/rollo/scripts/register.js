@@ -45,15 +45,13 @@ if (formRollo) {
     // Campos de nombre
     const esCampoNombre = id => id === "operarioRolloTexto" || id === "colorRolloTexto";
 
-    // Operario: casilla Otro al lado
-    // Referencia/Color: reemplaza el select
+    // Otro: reemplaza el select
     formRollo.addEventListener("change", e => {
         if (!e.target.classList.contains("tiene-otro")) return;
         const libre = selSiguiente(e.target);
         const caja = e.target._selBuscadorWrap || e.target;
-        const esOperario = e.target.id === "operarioRollo";
         if (e.target.value === "otro") {
-            if (!esOperario) caja.style.display = "none";
+            caja.style.display = "none";
             libre.hidden = false;
             libre.value = "";
             libre.focus();
@@ -76,7 +74,7 @@ if (formRollo) {
     formRollo.addEventListener("blur", e => {
         if (!e.target.classList.contains("campo-libre")) return;
         e.target.value = esCampoNombre(e.target.id) ? capitalizar(e.target.value) : limpiarEspacios(e.target.value);
-        if (e.target.id !== "operarioRolloTexto" && e.target.value === "") {
+        if (e.target.value === "") {
             const select = selDesenvolver(e.target.previousElementSibling);
             e.target.hidden = true;
             (select._selBuscadorWrap || select).style.display = "";

@@ -162,7 +162,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'finali
     finalizarPlanillaMezcla($conexion, $id, $rutaPdf);
     $destino = $rutaRegister . '?id_maquina=' . $planilla['id_maquina'];
 
-    // Se guardó local pero no llegó a Google: avisar, no quedarse callado
+    // No sincronizó con Google
     if($respuesta !== null && empty($respuesta['ok'])){
         header('Location: ' . $destino . '&reg_error=' . urlencode('Se guardó, pero no se pudo sincronizar con Google. Avisa al administrador para revisarlo.'));
         exit;

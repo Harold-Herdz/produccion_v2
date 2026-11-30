@@ -1,5 +1,5 @@
 <?php
-// Página de error amigable (nunca detalles técnicos)
+// Error amigable
 if (!headers_sent()) {
     http_response_code(500);
 }

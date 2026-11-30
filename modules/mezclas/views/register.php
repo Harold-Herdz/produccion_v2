@@ -28,7 +28,7 @@ if(!function_exists('campoConOtroMezcla')){
             <option value="otro">Otro</option>
             <?= opcionesCatalogoMezcla($lista, $idKey, $nombreKey) ?>
         </select>
-        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe el nombre">
+        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe...">
         <input type="hidden" name="<?= $nombre ?>" id="<?= $id ?>Valor">
         <?php return ob_get_clean();
     }

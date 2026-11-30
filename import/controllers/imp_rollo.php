@@ -37,7 +37,8 @@ if ($total === 0 && $modo === 'nuevos') {
         document.getElementById('fill').style.width       = '100%';
         document.getElementById('pct').textContent        = '100';
         document.getElementById('counter').textContent    = '$omitidas registros ya importados';
-        document.getElementById('btn-volver').classList.add('show');
+        document.getElementById('btn-volver').hidden = false;
+        document.getElementById('btn-cancelar').hidden = true;
     </script>";
     if (ob_get_level()) ob_flush(); flush();
     echo "</body></html>"; exit;

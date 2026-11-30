@@ -1,5 +1,5 @@
 <?php
-// Nunca mostrar errores crudos; registrar en archivo
+// Errores a archivo
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
@@ -7,7 +7,7 @@ $dirLogs = dirname(__DIR__) . '/logs';
 if (!is_dir($dirLogs)) { @mkdir($dirLogs, 0755, true); }
 if (is_dir($dirLogs)) { ini_set('error_log', $dirLogs . '/php-errors.log'); }
 
-// ¿Esta respuesta ya es JSON?
+// Detecta JSON
 function esRespuestaJson(){
     foreach (headers_list() as $h) {
         if (stripos($h, 'Content-Type:') === 0 && stripos($h, 'application/json') !== false) {
@@ -16,7 +16,7 @@ function esRespuestaJson(){
     }
     return false;
 }
-// Página o JSON amigable, nunca el error crudo
+// Respuesta amigable
 function responderErrorAmigable(){
     while (ob_get_level()) { @ob_end_clean(); }
     if (esRespuestaJson()) {
@@ -33,7 +33,7 @@ set_exception_handler(function ($e) {
 set_error_handler(function ($errno, $errstr, $errfile, $errline) {
     if (!(error_reporting() & $errno)) { return false; }
     error_log($errstr . ' en ' . $errfile . ':' . $errline);
-    return true; // seguir ejecutando: no detener por avisos
+    return true; // sigue ejecutando
 });
 register_shutdown_function(function () {
     $error = error_get_last();

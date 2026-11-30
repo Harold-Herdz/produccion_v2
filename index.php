@@ -38,8 +38,30 @@ $esAdmin = ($_SESSION['rol'] == 'admin');
 
 </div>
 
+<!-- Modal importar registros -->
+<div class="overlay" id="modalImportarTodo">
+    <div class="modal modal-ancho">
+        <div class="modal-header">
+            <h2>Importar Registros</h2>
+            <p>Trae los registros de los 6 módulos</p>
+            <button id="cerrarImportarTodo" class="btn-cerrar-modal" onclick="cerrarModal('modalImportarTodo')">X</button>
+        </div>
+
+        <div class="btn-row">
+            <a href="#" onclick="itElegirModo('nuevos'); return false;">
+                <div class="btn-text"><span class="btn-icon">🗲</span>Importar Nuevos<span class="btn-arrow">›</span></div>
+            </a>
+            <a href="#" onclick="itElegirModo('todo'); return false;">
+                <div class="btn-text"><span class="btn-icon">⟳</span>Reimportar Todo<span class="btn-arrow">›</span></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="<?= BASE_URL ?>/modules/shared/global.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="<?= BASE_URL ?>/modules/home/scripts/home.js"></script>
+<script src="<?= BASE_URL ?>/modules/home/scripts/importarTodo.js"></script>
 
 <?php } else { ?>
 <!-- Selector para no admin -->

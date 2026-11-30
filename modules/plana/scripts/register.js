@@ -43,15 +43,13 @@ if (formPlana) {
         return texto.trim().replace(/\s+/g, " ");
     }
 
-    // Operario: casilla Otro al lado
-    // Referencia/Color: reemplaza el select
+    // Otro: reemplaza el select
     formPlana.addEventListener("change", e => {
         if (!e.target.classList.contains("tiene-otro")) return;
         const libre = selSiguiente(e.target);
         const caja = e.target._selBuscadorWrap || e.target;
-        const esOperario = e.target.id === "operarioPlana";
         if (e.target.value === "otro") {
-            if (!esOperario) caja.style.display = "none";
+            caja.style.display = "none";
             libre.hidden = false;
             libre.value = "";
             libre.focus();
@@ -74,7 +72,7 @@ if (formPlana) {
     formPlana.addEventListener("blur", e => {
         if (!e.target.classList.contains("campo-libre")) return;
         e.target.value = e.target.id === "operarioPlanaTexto" ? capitalizar(e.target.value) : limpiarEspacios(e.target.value);
-        if (e.target.id !== "operarioPlanaTexto" && e.target.value === "") {
+        if (e.target.value === "") {
             const select = selDesenvolver(e.target.previousElementSibling);
             e.target.hidden = true;
             (select._selBuscadorWrap || select).style.display = "";

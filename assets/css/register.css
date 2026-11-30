@@ -380,25 +380,6 @@
   flex: 1;
   min-width: 0;
 }
-.campo-otro-wrap.campo-otro-apilado {
-  flex-direction: column;
-  align-items: stretch;
-}
-/* Altura fija en modo apilado */
-.campo-otro-apilado select,
-.campo-otro-apilado input,
-.campo-otro-apilado .sel-buscador {
-  flex: 0 0 auto;
-}
-/* Espacio reservado (visibility) */
-.campo-libre-reservado {
-  visibility: hidden;
-  margin-top: 1px;
-  border-top: 1px dashed var(--borde-fuerte);
-}
-.campo-libre-reservado.activo {
-  visibility: visible;
-}
 .btn-volver-lista {
   flex: 0 0 auto;
   width: 16px;
@@ -953,6 +934,12 @@
   .ext-tabla-cuerpo .ext-col-cambios {
     width: auto;
   }
+  .ext-tabla-cuerpo .ext-col-cambios {
+    padding: 16px 12px;
+  }
+  .ext-cambios-lista {
+    min-height: 0;
+  }
 }
 
 /* Resumen en vivo (junto a la lista de pesos) */
@@ -1148,6 +1135,10 @@
 .mez-tabla {
   width: 100%;
   table-layout: fixed;
+}
+.mez-tabla th,
+.mez-tabla td {
+  min-width: 70px;
 }
 .mez-tabla td {
   padding: 10px 6px;

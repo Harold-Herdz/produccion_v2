@@ -22,9 +22,7 @@ if (formFinalizar) {
         return texto.trim().replace(/\s+/g, " ");
     }
 
-    // Operario: casilla Otro al lado. Referencia: reemplaza el select.
-    // Ninguno de los dos se envía directo, solo alimentan el input oculto
-    // "...Valor" que sí tiene name (ver campoConOtroMezcla en register.php).
+    // Otro reemplaza el select
     function conectarCampoConOtro(prefijo, esOperario) {
         const select = document.getElementById(prefijo);
         const libre  = document.getElementById(prefijo + "Texto");
@@ -38,7 +36,7 @@ if (formFinalizar) {
         select.addEventListener("change", () => {
             const caja = select._selBuscadorWrap || select;
             if (select.value === "otro") {
-                if (!esOperario) caja.style.display = "none";
+                caja.style.display = "none";
                 libre.hidden = false;
                 libre.value = "";
                 libre.focus();
@@ -61,7 +59,7 @@ if (formFinalizar) {
         libre.addEventListener("blur", () => {
             libre.value = esOperario ? capitalizar(libre.value) : limpiarEspacios(libre.value);
             sincronizar();
-            if (!esOperario && libre.value === "") {
+            if (libre.value === "") {
                 const base = selDesenvolver(libre.previousElementSibling);
                 libre.hidden = true;
                 (base._selBuscadorWrap || base).style.display = "";

@@ -29,7 +29,7 @@ if(!function_exists('campoConOtroPlana')){
             <option value="otro">Otro</option>
             <?= opcionesCatalogoPlana($lista, $idKey, $nombreKey, false) ?>
         </select>
-        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe el nombre">
+        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe...">
         <?php return ob_get_clean();
     }
 }

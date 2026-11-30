@@ -30,7 +30,7 @@ if(!function_exists('campoConOtroRollo')){
             <option value="otro">Otro</option>
             <?= opcionesCatalogoRollo($lista, $idKey, $nombreKey, false) ?>
         </select>
-        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe el nombre">
+        <input type="text" class="campo-libre" id="<?= $id ?>Texto" hidden autocomplete="off" placeholder="Escribe...">
         <?php return ob_get_clean();
     }
 }

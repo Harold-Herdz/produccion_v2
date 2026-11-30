@@ -140,7 +140,7 @@
         return l;
     }
 
-    // Columna con título de categoría y sus líneas
+    // Columna de categoría
     function columnaCategoria(titulo, lineas) {
         const col = el("div", "home-categoria");
         col.appendChild(el("div", "home-categoria-titulo", titulo));
@@ -172,6 +172,10 @@
             // Tarjeta general
             const totalModulos = Object.keys(meta).length;
             const gen = el("div", "home-kpi home-kpi-general");
+            const btnImportarTodo = el("button", "btn btn-verde home-kpi-general-accion", "Importar Registros");
+            btnImportarTodo.type = "button";
+            btnImportarTodo.addEventListener("click", () => abrirModal("modalImportarTodo"));
+            gen.appendChild(btnImportarTodo);
             gen.appendChild(el("div", "home-kpi-titulo", "General"));
             gen.appendChild(el("div", "home-kpi-valor", fmt(r.total_registros)));
             gen.appendChild(el("div", "home-kpi-sub", "Registros totales"));

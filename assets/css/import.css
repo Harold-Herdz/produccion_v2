@@ -341,6 +341,55 @@ body {
   background: var(--azul-oscuro-hover);
   transform: translateY(-4px);
 }
+#btn-cancelar {
+  background: var(--fondo-secundario);
+  color: var(--texto);
+  border: 1px solid var(--borde-fuerte);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: var(--fuente);
+  box-shadow: var(--sombra-card);
+  padding: 15px 21px;
+  border-radius: var(--radio-l);
+  position: fixed;
+  bottom: 25px;
+  right: 35px;
+  transition: var(--transicion);
+}
+#btn-cancelar:hover {
+  background: var(--borde);
+}
+/* ===========================
+   LISTA POR MÓDULO
+=========================== */
+.modulo-lista {
+  list-style: none;
+  margin: 18px 0 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modulo-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--fondo-superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-m);
+}
+.modulo-nombre {
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+.modulo-detalle {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  text-align: right;
+}
 
 /* ===========================
    RESPONSIVE
@@ -363,7 +412,8 @@ body {
   #counter {
     font-size: 0.9rem;
   }
-  #btn-volver {
+  #btn-volver,
+  #btn-cancelar {
     top: 20px;
     right: 20px;
     bottom: auto;

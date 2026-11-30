@@ -219,31 +219,21 @@ if (planilla) {
     });
     planilla.addEventListener("change", e => {
         if (e.target.classList.contains("tiene-otro")) {
-            const wrap    = e.target.closest(".campo-otro-wrap");
-            const libre   = wrap.querySelector(".campo-libre");
-            const volver  = wrap.querySelector(".btn-volver-lista");
-            const esOperario = e.target.classList.contains("f-operario");
+            const wrap   = e.target.closest(".campo-otro-wrap");
+            const libre  = wrap.querySelector(".campo-libre");
+            const volver = wrap.querySelector(".btn-volver-lista");
             const caja = e.target._selBuscadorWrap || e.target;
             if (e.target.value === "otro") {
-                if (esOperario) {
-                    // Operario: espacio reservado
-                    libre.classList.add("activo");
-                } else {
-                    // Reemplaza el select por Otro
-                    caja.style.display = "none";
-                    libre.hidden = false;
-                    volver.hidden = false;
-                }
+                // Reemplaza el select
+                caja.style.display = "none";
+                libre.hidden = false;
+                volver.hidden = false;
                 libre.focus();
             } else {
-                if (esOperario) {
-                    libre.classList.remove("activo");
-                } else {
-                    libre.hidden = true;
-                }
+                libre.hidden = true;
                 libre.value = "";
                 caja.style.display = "";
-                if (volver) volver.hidden = true;
+                volver.hidden = true;
             }
         }
         marcarCambio();

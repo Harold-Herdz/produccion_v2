@@ -19,6 +19,7 @@ require_once dirname(__DIR__, 2) . '/includes/config.php';
     <!-- Fuente y estilos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/import.css?v=<?= filemtime(dirname(__DIR__, 2) . '/assets/css/import.css') ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/dialog.css">
 
 </head>
 <body>
@@ -103,9 +104,12 @@ require_once dirname(__DIR__, 2) . '/includes/config.php';
         </div>
 
     </div>
+<!-- Botón para cancelar -->
+<button id="btn-cancelar" type="button" onclick="confirmarCancelar()">Cancelar</button>
 <!-- Botón para volver -->
-<a id="btn-volver" href="#" onclick="volverAtras(); return false;">← Volver</a>
+<a id="btn-volver" hidden href="#" onclick="volverAtras(); return false;">← Volver</a>
 
 <!-- URL de retorno y scripts -->
 <script>window.VOLVER_URL = '<?php echo $volver_url; ?>';</script>
+<script src="<?= BASE_URL ?>/assets/js/dialog.js"></script>
 <script src="<?= BASE_URL ?>/import/scripts/import.js?v=<?= filemtime(dirname(__DIR__) . '/scripts/import.js') ?>"></script>

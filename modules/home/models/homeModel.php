@@ -454,9 +454,7 @@ function homeEstadoModulo($conexion, $clave)
         'importa'         => isset(homeHojas()[$clave]),
     ];
 
-    // "Registrado hoy/ayer/mes actual": siempre por la fecha de producción
-    // de la planilla, nunca por cuándo se tipeó en el sistema (eso puede
-    // pasar días después, o varias planillas atrasadas de una sola vez).
+    // Fecha de producción
     $hoy = date('Y-m-d');
     $ayer = date('Y-m-d', strtotime('-1 day'));
     $rHoy  = mysqli_fetch_row(mysqli_query($conexion, "SELECT COUNT(*) FROM {$mod['tabla']} WHERE {$mod['fecha']} = '{$hoy}'"));

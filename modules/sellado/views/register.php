@@ -30,22 +30,16 @@ if(!function_exists('opcionesCatalogo')){
 // Ayudante: select + Otro
 if(!function_exists('campoCatalogoConOtro')){
     function campoCatalogoConOtro($lista, $idKey, $nombreKey, $seleccionado, $clase, $titulo = '', $textoLibre = ''){
-        $esOperario = ($clase === 'f-operario');
         $conTexto = ($textoLibre !== '' && $textoLibre !== null); // "Otro" escrito y aún sin crear
         ob_start(); ?>
-        <span class="campo-otro-wrap <?= $esOperario ? 'campo-otro-apilado' : '' ?>">
-            <select class="<?= $clase ?> tiene-otro" <?= $titulo ? 'title="' . htmlspecialchars($titulo) . '"' : '' ?> <?= ($conTexto && !$esOperario) ? 'hidden' : '' ?>>
+        <span class="campo-otro-wrap">
+            <select class="<?= $clase ?> tiene-otro" <?= $titulo ? 'title="' . htmlspecialchars($titulo) . '"' : '' ?> <?= $conTexto ? 'hidden' : '' ?>>
                 <option value=""></option>
                 <option value="otro" <?= $conTexto ? 'selected' : '' ?>>Otro</option>
                 <?= opcionesCatalogo($lista, $idKey, $nombreKey, $conTexto ? '' : $seleccionado, false) ?>
             </select>
-            <?php if($esOperario): ?>
-                <!-- Espacio siempre reservado -->
-                <input type="text" class="<?= $clase ?> campo-libre campo-libre-reservado <?= $conTexto ? 'activo' : '' ?>" autocomplete="off" placeholder="Escribe..." value="<?= $conTexto ? htmlspecialchars($textoLibre) : '' ?>">
-            <?php else: ?>
-                <input type="text" class="<?= $clase ?> campo-libre" <?= $conTexto ? '' : 'hidden' ?> autocomplete="off" placeholder="Escribe..." value="<?= $conTexto ? htmlspecialchars($textoLibre) : '' ?>">
-                <button type="button" class="btn-volver-lista" <?= $conTexto ? '' : 'hidden' ?> title="Volver a la lista">&#8634;</button>
-            <?php endif; ?>
+            <input type="text" class="<?= $clase ?> campo-libre" <?= $conTexto ? '' : 'hidden' ?> autocomplete="off" placeholder="Escribe..." value="<?= $conTexto ? htmlspecialchars($textoLibre) : '' ?>">
+            <button type="button" class="btn-volver-lista" <?= $conTexto ? '' : 'hidden' ?> title="Volver a la lista">&#8634;</button>
         </span>
         <?php return ob_get_clean();
     }

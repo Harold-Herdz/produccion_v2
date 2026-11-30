@@ -1,3 +1,14 @@
+// Formato de miles
+function miles(n) {
+    return Number(n).toLocaleString('es-CO');
+}
+// Avisa al padre
+function avisarPadre(pct, texto) {
+    if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ tipo: 'import-progreso', pct: pct, texto: texto }, window.location.origin); }
+        catch (err) { /* sin padre */ }
+    }
+}
 // Actualizar barra de progreso
 function up(pct, msg) {
     document.getElementById('fill').style.width        = pct + '%';
@@ -9,28 +20,30 @@ function up(pct, msg) {
 // Actualizar contadores y log
 function tick(cur, total, ok, upd, dup, omit, msgLog, type) {
     // Actualizar contadores de estado
-    document.getElementById('s-ok').textContent   = ok;
-    document.getElementById('s-upd').textContent  = upd;
-    document.getElementById('s-dup').textContent  = dup;
-    document.getElementById('s-omit').textContent = omit;
-    document.getElementById('counter').textContent = cur + ' / ' + total + ' registros';
+    document.getElementById('s-ok').textContent   = miles(ok);
+    document.getElementById('s-upd').textContent  = miles(upd);
+    document.getElementById('s-dup').textContent  = miles(dup);
+    document.getElementById('s-omit').textContent = miles(omit);
+    document.getElementById('counter').textContent = miles(cur) + ' / ' + miles(total) + ' registros';
 
     // Calcular y mostrar progreso
     var pct = (cur / total) * 100;
     document.getElementById('fill').style.width = pct + '%';
     document.getElementById('pct').textContent = Math.round(pct);
     document.getElementById('msg').textContent  =
-        'Importando \u2026 (' + cur + '\u202f/\u202f' + total + ')';
+        'Importando \u2026 (' + miles(cur) + '\u202f/\u202f' + miles(total) + ')';
 
     // Agregar fila al log
     var row = document.createElement('div');
     row.className = 'lr ' + type;
-    row.innerHTML = '<span class="n">' + cur + '</span>'
+    row.innerHTML = '<span class="n">' + miles(cur) + '</span>'
                   + '<span class="t">' + msgLog + '</span>';
 
     var log = document.getElementById('log');
     log.appendChild(row);
     log.scrollTop = log.scrollHeight;
+
+    avisarPadre(pct, miles(cur) + ' / ' + miles(total));
 }
 // Finalizar importación y mostrar resumen
 function done(ok, upd, dup, omit, total) {
@@ -42,16 +55,19 @@ function done(ok, upd, dup, omit, total) {
     document.getElementById('status-lbl').textContent  = 'Completado';
 
     // Mostrar estadísticas finales
-    document.getElementById('s-ok').textContent   = ok;
-    document.getElementById('s-upd').textContent  = upd;
-    document.getElementById('s-dup').textContent  = dup;
-    document.getElementById('s-omit').textContent = omit;
-    document.getElementById('s-tot').textContent  = total;
+    document.getElementById('s-ok').textContent   = miles(ok);
+    document.getElementById('s-upd').textContent  = miles(upd);
+    document.getElementById('s-dup').textContent  = miles(dup);
+    document.getElementById('s-omit').textContent = miles(omit);
+    document.getElementById('s-tot').textContent  = miles(total);
 
     // Mostrar controles finales
     document.getElementById('stats').classList.add('show');
     document.getElementById('toggle-btn').classList.add('show');
-    document.getElementById('btn-volver').classList.add('show');
+    document.getElementById('btn-volver').hidden = false;
+    document.getElementById('btn-cancelar').hidden = true;
+
+    avisarPadre(100, 'Completado');
 }
 // Mostrar u ocultar el log
 function toggleLog() {
@@ -66,4 +82,16 @@ function volverAtras() {
         var url = window.VOLVER_URL || '/index.php';
         window.location.href = url;
     }
+}
+// Pide confirmación e interrumpe
+function confirmarCancelar() {
+    mostrarConfirmacion('Se cancelará la importación de los registros.', { titulo: 'Interrumpir importación' }).then(function (ok) {
+        if (!ok) { return; }
+        if (typeof window.onCancelarImportacion === 'function') {
+            window.onCancelarImportacion();
+        } else {
+            window.stop();
+            volverAtras();
+        }
+    });
 }
