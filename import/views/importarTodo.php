@@ -79,6 +79,12 @@ foreach (homeModulos() as $clave => $m) {
                     <div class="v" id="s-omit">0</div>
                     <div class="l">Omitidos</div>
                 </div>
+                <?php if ($modo === 'todo'): ?>
+                <div class="st elim">
+                    <div class="v" id="s-elim">0</div>
+                    <div class="l">Eliminados</div>
+                </div>
+                <?php endif; ?>
                 <div class="st tot">
                     <div class="v" id="s-tot">0</div>
                     <div class="l">Total</div>

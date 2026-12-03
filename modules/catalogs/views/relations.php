@@ -4,8 +4,8 @@
 /** @var array  $areas */
 /** @var int    $idArea */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'catalogos.relaciones';
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 require_once dirname(__DIR__, 3) . '/includes/config.php';
 // Prepara $rel, $areas, $idArea y atiende POST

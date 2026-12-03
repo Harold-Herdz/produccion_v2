@@ -11,6 +11,8 @@ require_once dirname(__DIR__, 2) . '/includes/conexion.php';
 require_once dirname(__DIR__, 2) . '/includes/config.php';
 // Importar passwords.php (cifrado de contraseñas)
 require_once dirname(__DIR__) . '/shared/passwords.php';
+// Importar permisosModel.php
+require_once dirname(__DIR__) . '/permisosModel.php';
 
 // Datos del formulario
 $usuario = trim($_POST['usuario'] ?? '');
@@ -43,6 +45,9 @@ $sql = "INSERT INTO USUARIOS
             '$rol')";
 
 mysqli_query($conexion, $sql);
+
+// Permisos por defecto según el rol
+sembrarPermisosUsuario($conexion, mysqli_insert_id($conexion), $rol);
 
 // Redirigir al Users
 header("Location: " . BASE_URL . "/auth/views/users.php");

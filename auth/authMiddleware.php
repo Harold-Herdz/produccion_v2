@@ -21,3 +21,12 @@ if(isset($soloAdmin) && $soloAdmin === true){
         exit;
     }
 }
+
+// Restringir por permiso
+if(isset($permiso) && $permiso !== ''){
+    $permisos = $_SESSION['permisos'] ?? [];
+    if(empty($permisos[$permiso])){
+        require dirname(__DIR__) . '/includes/accesoBloqueado.php';
+        exit;
+    }
+}

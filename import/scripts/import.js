@@ -46,7 +46,7 @@ function tick(cur, total, ok, upd, dup, omit, msgLog, type) {
     avisarPadre(pct, miles(cur) + ' / ' + miles(total));
 }
 // Finalizar importación y mostrar resumen
-function done(ok, upd, dup, omit, total) {
+function done(ok, upd, dup, omit, total, elim) {
     // Completar barra de progreso
     document.getElementById('fill').style.width        = '100%';
     document.getElementById('pct').textContent         = '100';
@@ -60,6 +60,8 @@ function done(ok, upd, dup, omit, total) {
     document.getElementById('s-dup').textContent  = miles(dup);
     document.getElementById('s-omit').textContent = miles(omit);
     document.getElementById('s-tot').textContent  = miles(total);
+    var sElim = document.getElementById('s-elim');
+    if (sElim) { sElim.textContent = miles(elim || 0); }
 
     // Mostrar controles finales
     document.getElementById('stats').classList.add('show');

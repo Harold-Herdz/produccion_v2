@@ -8,6 +8,7 @@
 /** @var array      $bloques        Bloques de turno disponibles */
 /** @var string     $horarioTurno   Etiqueta horaria del turno abierto */
 
+$permiso = 'sellado.planilla';
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 require_once dirname(__DIR__, 3) . '/includes/config.php';
 require_once dirname(__DIR__) . '/controllers/registerController.php';

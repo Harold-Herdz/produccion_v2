@@ -1,4 +1,4 @@
--- Lámina P (LAMINA_P) -- generado por Catalogos > Exportar el 2026-11-26 20:32
+-- Lámina P (LAMINA_P) -- generado por Catalogos > Exportar el 2026-12-02 22:33
 INSERT INTO LAMINA_P (nombre_lamina_p, estado) VALUES ('Alvaro Gomez', 1);
 INSERT INTO LAMINA_P (nombre_lamina_p, estado) VALUES ('C.3', 1);
 INSERT INTO LAMINA_P (nombre_lamina_p, estado) VALUES ('C.4', 1);

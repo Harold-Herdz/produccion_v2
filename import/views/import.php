@@ -82,6 +82,13 @@ require_once dirname(__DIR__, 2) . '/includes/config.php';
                     <div class="l">Omitidos</div>
                 </div>
 
+                <?php if (($modo ?? 'nuevos') === 'todo'): ?>
+                <div class="st elim">
+                    <div class="v" id="s-elim">0</div>
+                    <div class="l">Eliminados</div>
+                </div>
+                <?php endif; ?>
+
                 <div class="st tot">
                     <div class="v" id="s-tot">0</div>
                     <div class="l">Total</div>

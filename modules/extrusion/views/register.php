@@ -2,6 +2,7 @@
 /** @var string $hoy */
 /** @var array  $planilla */
 
+$permiso = 'extrusion.planilla';
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 require_once dirname(__DIR__, 3) . '/includes/config.php';
 require_once dirname(__DIR__) . '/controllers/registerController.php';

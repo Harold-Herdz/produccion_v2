@@ -11,6 +11,8 @@ require_once dirname(__DIR__, 2) . '/includes/conexion.php';
 require_once dirname(__DIR__, 2) . '/includes/config.php';
 // Importar passwords.php (cifrado de contraseñas)
 require_once dirname(__DIR__) . '/shared/passwords.php';
+// Importar permisosModel.php
+require_once dirname(__DIR__) . '/permisosModel.php';
 
 // Datos del formulario
 $usuario = trim($_POST['usuario'] ?? '');
@@ -53,6 +55,7 @@ if(!contrasenaEsHash($row['contrasena']) || password_needs_rehash($row['contrase
 $_SESSION['usuario'] = $row['usuario'];
 $_SESSION['rol'] = $row['rol'];
 $_SESSION['id_usuario'] = $row['id_usuario'];
+$_SESSION['permisos'] = obtenerPermisosUsuario($conexion, $row['id_usuario'], $row['rol']);
 
 // Redirigir al Index
 header("Location: " . BASE_URL . "/index.php");

@@ -235,6 +235,9 @@ body {
 .st.omit .v {
   color: var(--azul-oscuro);
 }
+.st.elim .v {
+  color: var(--azul-oscuro);
+}
 .st.tot .v,
 .st.tot .l {
   color: var(--verde-oscuro);

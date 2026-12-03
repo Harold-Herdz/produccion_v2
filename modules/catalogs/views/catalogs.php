@@ -5,8 +5,8 @@
 /** @var string        $busqueda  Texto de búsqueda actual */
 /** @var mysqli_result $registros Registros a listar */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'catalogos.maestros';
 // Importar authMiddleware.php
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 // Importar config.php

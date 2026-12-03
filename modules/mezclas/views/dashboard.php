@@ -19,8 +19,8 @@
 /** @var mysqli_result $res_tabla_fecha */
 /** @var mysqli_result $res_tabla_referencia */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'mezclas.panel';
 // Importar authMiddleware.php
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 // Importar config.php

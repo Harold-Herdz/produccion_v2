@@ -32,8 +32,8 @@
 /** @var string $hasta */
 /** @var string $ultimo_id_sheet */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'plana.panel';
 // Importar authMiddleware.php
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 // Importar config.php

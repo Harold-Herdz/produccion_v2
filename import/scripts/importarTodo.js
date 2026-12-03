@@ -5,7 +5,7 @@
     const modulos = window.MODULOS_IMPORTABLES || [];
     const total = modulos.length;
     const lista = document.getElementById('moduloLista');
-    const totales = { ok: 0, upd: 0, dup: 0, omit: 0, tot: 0 };
+    const totales = { ok: 0, upd: 0, dup: 0, omit: 0, tot: 0, elim: 0 };
     let cancelado = false;
     let frameActual = null;
 
@@ -37,14 +37,19 @@
         }
         const stats = doc.getElementById('stats');
         if (stats && stats.classList.contains('show')) {
-            const n = id => Number(doc.getElementById(id).textContent.replace(/\./g, '')) || 0;
+            const n = id => {
+                const el = doc.getElementById(id);
+                return el ? Number(el.textContent.replace(/\./g, '')) || 0 : 0;
+            };
             totales.ok   += n('s-ok');
             totales.upd  += n('s-upd');
             totales.dup  += n('s-dup');
             totales.omit += n('s-omit');
             totales.tot  += n('s-tot');
+            totales.elim += n('s-elim');
             let texto = miles(n('s-ok')) + ' nuevos, ' + miles(n('s-upd')) + ' actualizados';
             if (n('s-omit') > 0) { texto += ', ' + miles(n('s-omit')) + ' omitidos'; }
+            if (n('s-elim') > 0) { texto += ', ' + miles(n('s-elim')) + ' eliminados'; }
             return { ok: true, texto };
         }
         const msg = doc.getElementById('msg');
@@ -69,6 +74,8 @@
         document.getElementById('s-dup').textContent  = miles(totales.dup);
         document.getElementById('s-omit').textContent = miles(totales.omit);
         document.getElementById('s-tot').textContent  = miles(totales.tot);
+        const sElim = document.getElementById('s-elim');
+        if (sElim) { sElim.textContent = miles(totales.elim); }
         document.getElementById('stats').classList.add('show');
         document.getElementById('btn-volver').hidden = false;
         document.getElementById('btn-cancelar').hidden = true;

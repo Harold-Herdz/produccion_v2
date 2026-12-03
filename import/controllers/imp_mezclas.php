@@ -174,6 +174,18 @@ foreach ($filas as $data) {
   }
 }
 
+// Elimina filas ausentes
+$eliminados = 0;
+if ($modo === 'todo') {
+    $idsEnSheet = array_map(fn($d) => trim($d[0] ?? ''), $filas);
+    $eliminados = eliminarFilasAusentes($conexion, 'PRODUCCION_MEZCLA', 'id_sheet', $idsEnSheet);
+    if ($eliminados === null) {
+        echo "<script>document.getElementById('msg').textContent += ' \u00b7 No se revisaron borrados (Sheet con muy pocas filas)';</script>\n";
+        if (ob_get_level()) ob_flush(); flush();
+        $eliminados = 0;
+    }
+}
+
 // Mostrar contadores al final
-finalizarImportacion($conexion,'mezclas',$insertados,$actualizados,$duplicados,$omitidos,$total,$ultimo_id_sheet);
+finalizarImportacion($conexion,'mezclas',$insertados,$actualizados,$duplicados,$omitidos,$total,$ultimo_id_sheet,$eliminados);
 ?>

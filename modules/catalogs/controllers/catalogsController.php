@@ -10,8 +10,8 @@
  * Redirige tras cada POST
  */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'catalogos.maestros';
 
 // Valida sesión y rol admin
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';

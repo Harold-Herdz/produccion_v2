@@ -3,6 +3,10 @@
 
 // Importar conexion.php
 require_once dirname(__DIR__, 3) . '/includes/conexion.php';
+// Iniciar sesión si falta
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 // Importar config.php
 require_once dirname(__DIR__, 3) . '/includes/config.php';
 // Importar produccionModel.php
@@ -140,6 +144,12 @@ if($_SERVER['REQUEST_METHOD']=="POST"){
 }
 
 if(isset($_GET['id'])){
+
+    // Solo administradores pueden eliminar
+    if (($_SESSION['rol'] ?? '') !== 'admin') {
+        header("Location: " . BASE_URL . "/modules/sellado/views/history.php");
+        exit;
+    }
     // ID a eliminar
     $id = intval($_GET['id'] ?? 0);
 

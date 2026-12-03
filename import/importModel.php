@@ -196,7 +196,7 @@ function procesarFila($conexion, $sql, $id_sheet, &$contador, $total,
     flush();
 }
 // Guardar y avisar fin
-function finalizarImportacion($conexion, $nombre, $insertados, $actualizados, $duplicados, $omitidos, $total, $ultimo_id_sheet = null) {
+function finalizarImportacion($conexion, $nombre, $insertados, $actualizados, $duplicados, $omitidos, $total, $ultimo_id_sheet = null, $eliminados = 0) {
 
     if (!empty($ultimo_id_sheet)) {
         actualizarUltimoIdSheet($conexion, $nombre, $ultimo_id_sheet);
@@ -204,11 +204,31 @@ function finalizarImportacion($conexion, $nombre, $insertados, $actualizados, $d
     // Estado para Inicio
     estadoSistemaGuardar('importaciones', $nombre, [
         'fecha' => date('Y-m-d H:i:s'), 'insertados' => $insertados, 'actualizados' => $actualizados,
-        'duplicados' => $duplicados, 'omitidos' => $omitidos, 'total' => $total,
+        'duplicados' => $duplicados, 'omitidos' => $omitidos, 'total' => $total, 'eliminados' => $eliminados,
     ]);
     estadoSistemaGuardar('pendientes', $nombre, ['ts' => 0]); // invalida la caché de pendientes
 
-    echo "<script>done($insertados,$actualizados,$duplicados,$omitidos,$total);</script>\n";
+    echo "<script>done($insertados,$actualizados,$duplicados,$omitidos,$total,$eliminados);</script>\n";
     if (ob_get_level()) ob_flush();
     flush();
+}
+
+// Elimina filas ausentes
+function eliminarFilasAusentes($conexion, $tabla, $colIdSheet, array $idsEnSheet) {
+    $res = mysqli_query($conexion, "SELECT {$colIdSheet} FROM {$tabla} WHERE {$colIdSheet} IS NOT NULL");
+    $idsEnBD = [];
+    while ($row = mysqli_fetch_row($res)) { $idsEnBD[] = $row[0]; }
+    if (empty($idsEnBD)) { return 0; }
+
+    // Protección lectura incompleta
+    if (count($idsEnSheet) < count($idsEnBD) * 0.5) {
+        return null;
+    }
+
+    $aBorrar = array_values(array_diff($idsEnBD, $idsEnSheet));
+    if (empty($aBorrar)) { return 0; }
+
+    $lista = implode(',', array_map(fn($v) => "'" . mysqli_real_escape_string($conexion, $v) . "'", $aBorrar));
+    mysqli_query($conexion, "DELETE FROM {$tabla} WHERE {$colIdSheet} IN ({$lista})");
+    return count($aBorrar);
 }

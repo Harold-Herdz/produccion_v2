@@ -1,4 +1,4 @@
--- Referencia x Máquina (por área) -- generado por Relaciones > Exportar el 2026-11-30 17:33
+-- Referencia x Máquina (por área) -- generado por Relaciones > Exportar el 2026-12-02 16:18
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 01', 'sellado', '10K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 01', 'sellado', '15K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 01', 'sellado', '20K');
@@ -439,10 +439,6 @@ INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 17
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 17', 'mezclas', '3K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 17', 'mezclas', '50K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 17', 'mezclas', '5K');
-INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'sellado', '20K');
-INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'sellado', '25K');
-INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'sellado', '30K');
-INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'sellado', '50K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'rollo', '20K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'rollo', '25K');
 INSERT INTO MAQUINA_REFERENCIAS (maquina, area, referencia) VALUES ('Máquina 18', 'rollo', '30K');

@@ -3,6 +3,10 @@
 
 // Importar conexion.php
 require_once dirname(__DIR__, 3) . '/includes/conexion.php';
+// Iniciar sesión si falta
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 // Importar config.php
 require_once dirname(__DIR__, 3) . '/includes/config.php';
 // Importar historyModel.php
@@ -115,6 +119,12 @@ if($_SERVER['REQUEST_METHOD']=="POST"){
 // ELIMINAR REGISTRO
 // ======================================================
 if(isset($_GET['id'])){
+
+    // Solo administradores pueden eliminar
+    if (($_SESSION['rol'] ?? '') !== 'admin') {
+        header("Location: " . BASE_URL . "/modules/extrusion/views/history.php");
+        exit;
+    }
     $id = intval($_GET['id']);
     eliminarProduccion($conexion,$id);
     header("Location: ".BASE_URL."/modules/extrusion/views/history.php");

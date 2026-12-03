@@ -27,8 +27,8 @@
 /** @var mysqli_result $res_tabla_operario */
 /** @var string $ultimo_id_sheet */
 
-// Restringir acceso solo a administradores
-$soloAdmin = true;
+// Requiere permiso
+$permiso = 'sellado.panel';
 // Importar authMiddleware.php
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 // Importar config.php

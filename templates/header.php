@@ -1,8 +1,11 @@
 <?php
-// Rol del usuario
-$rol = $_SESSION['rol'] ?? 'Sin rol';
 // Importar config.php
 require_once dirname(__DIR__) . '/includes/config.php';
+
+// ¿Tiene este permiso?
+function tienePermiso($clave){
+    return !empty($_SESSION['permisos'][$clave]);
+}
 ?>
 
 <!DOCTYPE html>
@@ -68,7 +71,7 @@ require_once dirname(__DIR__) . '/includes/config.php';
                     echo ($_SESSION['rol'] == 'admin')
                         ? BASE_URL . '/auth/views/users.php'
                         : '';
-                ?>"><h2>Rol: <?php echo $rol ?></h2>
+                ?>"><h2><?php echo htmlspecialchars($_SESSION['usuario'] ?? '') ?></h2>
             </a>
         </div>
 
@@ -81,84 +84,124 @@ require_once dirname(__DIR__) . '/includes/config.php';
     <!-- Menú lateral de acceso rápido -->
     <nav id="sideMenu" class="side-menu">
         <div class="side-menu-content">
-            <?php if($_SESSION['rol'] == 'admin'){ ?>
 
-            <!-- Inicio: panel general -->
+            <!-- Inicio: para todos -->
             <div class="side-menu-module">
                 <a class="side-menu-inicio" href="<?= BASE_URL ?>/index.php">Inicio</a>
             </div>
 
+            <?php if(tienePermiso('catalogos.maestros') || tienePermiso('catalogos.relaciones')){ ?>
             <!-- Módulo Catálogos -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Catálogos</span>
-                <a href="<?= BASE_URL ?>/modules/catalogs/views/catalogs.php">Maestros</a>
-                <a href="<?= BASE_URL ?>/modules/catalogs/views/relations.php">Relaciones</a>
+                <?php if(tienePermiso('catalogos.maestros')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/catalogs/views/catalogs.php">Maestros</a>
+                <?php } ?>
+                <?php if(tienePermiso('catalogos.relaciones')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/catalogs/views/relations.php">Relaciones</a>
+                <?php } ?>
             </div>
             <?php } ?>
 
             <p class="side-menu-title">Módulos</p>
-            
+
+            <?php if(tienePermiso('sellado.panel') || tienePermiso('sellado.planilla') || tienePermiso('sellado.historial')){ ?>
             <!-- Modulo Sellado -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Sellado</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('sellado.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/sellado/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/sellado/views/register.php">Planilla</a>
-                <a href="<?= BASE_URL ?>/modules/sellado/views/history.php">Historial</a>
+                <?php if(tienePermiso('sellado.planilla')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/sellado/views/register.php">Planilla</a>
+                <?php } ?>
+                <?php if(tienePermiso('sellado.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/sellado/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
 
+            <?php if(tienePermiso('rollo.panel') || tienePermiso('rollo.formulario') || tienePermiso('rollo.historial')){ ?>
             <!-- Modulo Rollos -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Rollos</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('rollo.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/rollo/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/rollo/views/register.php">Formulario</a>
-                <a href="<?= BASE_URL ?>/modules/rollo/views/history.php">Historial</a>
+                <?php if(tienePermiso('rollo.formulario')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/rollo/views/register.php">Formulario</a>
+                <?php } ?>
+                <?php if(tienePermiso('rollo.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/rollo/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
 
+            <?php if(tienePermiso('plana.panel') || tienePermiso('plana.formulario') || tienePermiso('plana.historial')){ ?>
             <!-- Modulo Máquina Plana -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Máquina Plana</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('plana.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/plana/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/plana/views/register.php">Formulario</a>
-                <a href="<?= BASE_URL ?>/modules/plana/views/history.php">Historial</a>
+                <?php if(tienePermiso('plana.formulario')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/plana/views/register.php">Formulario</a>
+                <?php } ?>
+                <?php if(tienePermiso('plana.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/plana/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
 
+            <?php if(tienePermiso('extrusion.panel') || tienePermiso('extrusion.planilla') || tienePermiso('extrusion.historial')){ ?>
             <!-- Modulo Extrusión -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Extrusión</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('extrusion.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/extrusion/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/extrusion/views/register.php">Planilla</a>
-                <a href="<?= BASE_URL ?>/modules/extrusion/views/history.php">Historial</a>
+                <?php if(tienePermiso('extrusion.planilla')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/extrusion/views/register.php">Planilla</a>
+                <?php } ?>
+                <?php if(tienePermiso('extrusion.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/extrusion/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
 
+            <?php if(tienePermiso('peletizado.panel') || tienePermiso('peletizado.planilla') || tienePermiso('peletizado.historial')){ ?>
             <!-- Modulo Peletizado -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Peletizado</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('peletizado.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/peletizado/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/peletizado/views/register.php">Planilla</a>
-                <a href="<?= BASE_URL ?>/modules/peletizado/views/history.php">Historial</a>
+                <?php if(tienePermiso('peletizado.planilla')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/peletizado/views/register.php">Planilla</a>
+                <?php } ?>
+                <?php if(tienePermiso('peletizado.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/peletizado/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
 
+            <?php if(tienePermiso('mezclas.panel') || tienePermiso('mezclas.planilla') || tienePermiso('mezclas.historial')){ ?>
             <p class="side-menu-title">Mezclas</p>
 
             <!-- Modulo Mezclas -->
             <div class="side-menu-module">
                 <span class="side-menu-module-name">Mezclas</span>
-                <?php if($_SESSION['rol'] == 'admin'){ ?>
+                <?php if(tienePermiso('mezclas.panel')){ ?>
                     <a href="<?= BASE_URL ?>/modules/mezclas/views/dashboard.php">Panel</a>
                 <?php } ?>
-                <a href="<?= BASE_URL ?>/modules/mezclas/views/register.php">Planilla</a>
-                <a href="<?= BASE_URL ?>/modules/mezclas/views/history.php">Historial</a>
+                <?php if(tienePermiso('mezclas.planilla')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/mezclas/views/register.php">Planilla</a>
+                <?php } ?>
+                <?php if(tienePermiso('mezclas.historial')){ ?>
+                    <a href="<?= BASE_URL ?>/modules/mezclas/views/history.php">Historial</a>
+                <?php } ?>
             </div>
+            <?php } ?>
         </div>
 
         <div class="side-menu-bottom">

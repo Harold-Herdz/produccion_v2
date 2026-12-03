@@ -9,10 +9,19 @@ require_once dirname(__DIR__) . '/authMiddleware.php';
 require_once dirname(__DIR__, 2) . '/includes/conexion.php';
 // Importar config.php
 require_once dirname(__DIR__, 2) . '/includes/config.php';
+// Importar permisosModel.php
+require_once dirname(__DIR__) . '/permisosModel.php';
 
 // Obtener todos los usuarios ordenados
 $sql = "SELECT * FROM USUARIOS ORDER BY usuario";
 $res = mysqli_query($conexion, $sql);
+$usuarios = mysqli_fetch_all($res, MYSQLI_ASSOC);
+
+// Permisos actuales de cada usuario (para precargar el overlay)
+$permisosPorUsuario = [];
+foreach($usuarios as $u){
+    $permisosPorUsuario[$u['id_usuario']] = obtenerPermisosUsuario($conexion, $u['id_usuario'], $u['rol']);
+}
 
 // Importar header.php
 include dirname(__DIR__, 2) . '/templates/header.php';
@@ -49,7 +58,7 @@ include dirname(__DIR__, 2) . '/templates/header.php';
 
                 <!-- Filas de usuarios -->
                 <tbody>
-                    <?php while($usuario = mysqli_fetch_assoc($res)){ ?>
+                    <?php foreach($usuarios as $usuario){ ?>
                     <tr>
                         <td><?= $usuario['id_usuario'] ?></td>
                         <td><?= htmlspecialchars($usuario['usuario']) ?></td>
@@ -74,6 +83,14 @@ include dirname(__DIR__, 2) . '/templates/header.php';
                                 )"
                             >
                                 Editar
+                            </a>
+                            <a class="btn"
+                                onclick="abrirPermisos(
+                                    <?= $usuario['id_usuario'] ?>,
+                                    '<?= htmlspecialchars($usuario['usuario']) ?>'
+                                )"
+                            >
+                                Permisos
                             </a>
                         </td>
                     </tr>
@@ -171,6 +188,47 @@ include dirname(__DIR__, 2) . '/templates/header.php';
     </div>
 </div>
 
+<!-- Modal de Permisos -->
+<div class="overlay" id="modalPermisos">
+    <div class="modal modal-permisos">
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarModal('modalPermisos')">X</button>
+        <h2 class="titulo-modal">Permisos de <span id="perm_usuario_nombre"></span></h2>
+
+        <form id="formPermisos" method="POST" action="<?= BASE_URL ?>/auth/controllers/savePermisos.php">
+            <input type="hidden" id="perm_id_usuario" name="id_usuario">
+
+            <div class="permisos-lista">
+                <?php foreach(permisosEstructura() as $clave => $m){ ?>
+                <div class="permisos-grupo" data-modulo="<?= $clave ?>">
+                    <div class="permisos-fila general">
+                        <span class="permisos-nombre"><?= htmlspecialchars($m['etiqueta']) ?></span>
+                        <label class="perm-switch">
+                            <input type="checkbox" class="perm-general">
+                            <span class="perm-slider"></span>
+                        </label>
+                    </div>
+                    <?php foreach($m['hijos'] as $hijo => $etiquetaHijo){ $claveCompleta = "{$clave}.{$hijo}"; ?>
+                    <div class="permisos-fila hijo">
+                        <span class="permisos-nombre"><?= htmlspecialchars($etiquetaHijo) ?></span>
+                        <label class="perm-switch">
+                            <input type="checkbox" class="perm-hijo" name="permisos[]" value="<?= $claveCompleta ?>">
+                            <span class="perm-slider"></span>
+                        </label>
+                    </div>
+                    <?php } ?>
+                </div>
+                <?php } ?>
+            </div>
+
+            <div class="accionesModal">
+                <button class="btn" type="submit">Guardar</button>
+                <button type="button" class="btn btn-secundario" onclick="cerrarModal('modalPermisos')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>window.PERMISOS_POR_USUARIO = <?= json_encode($permisosPorUsuario, JSON_FORCE_OBJECT) ?>;</script>
 <script src="<?= BASE_URL ?>/auth/shared/auth.js"></script>
 
 <?php include dirname(__DIR__, 2) . '/templates/footer.php'; ?>

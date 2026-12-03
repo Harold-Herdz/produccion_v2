@@ -1,4 +1,4 @@
--- Operario x Área -- generado por Relaciones > Exportar el 2026-11-30 17:33
+-- Operario x Área -- generado por Relaciones > Exportar el 2026-12-02 16:18
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Alejandra', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Alejandra', 'plana');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Alejandro', 'sellado');
@@ -54,6 +54,8 @@ INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Karen', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Karen', 'rollo');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Katlin', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Katlin', 'rollo');
+INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Kevin', 'sellado');
+INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Kevin', 'rollo');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Leidy', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Liadis', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Liadis', 'rollo');
@@ -114,5 +116,3 @@ INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Yurcey', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Yurcey', 'rollo');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Yuri', 'sellado');
 INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Yuri', 'rollo');
-INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Kevin', 'sellado');
-INSERT INTO OPERARIO_AREAS (operario, area) VALUES ('Kevin', 'rollo');

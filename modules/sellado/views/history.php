@@ -6,6 +6,7 @@
 /** @var string $busqueda */
 /** @var string $fecha */
 
+$permiso = 'sellado.historial';
 // Importar authMiddleware.php
 require_once dirname(__DIR__, 3) . '/auth/authMiddleware.php';
 // Importar config.php
